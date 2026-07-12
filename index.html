@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Johans Prelle — Bespoke Interior & Product Designer</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=excon@400,500,700,900&f[]=sentient@300,400,700,701&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --bg:        #e6e1e5;
+  --ink:       #1e242b;
+  --accent:    #6199ae;
+  --pop:       #e1e61e;
+  --pearl:     #dde1e8;
+  --ink-muted: rgba(30,36,43,0.45);
+  --ink-dim:   rgba(30,36,43,0.22);
+
+  --f-display: 'Excon', 'Helvetica Neue', Arial, sans-serif;
+  --f-body:    'Sentient', Georgia, serif;
+
+  --ease: cubic-bezier(.16,1,.3,1);
+  --pad: clamp(24px, 4vw, 64px);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--ink); color: var(--bg); }
+img { display: block; max-width: 100%; }
+
+nav {
+  position: fixed; top: 0; left: 0; width: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px var(--pad); z-index: 500; mix-blend-mode: difference; color: #fff;
+}
+.nav-logo { font-family: var(--f-display); font-weight: 700; font-size: 15px; letter-spacing: 0.02em; }
+.nav-filters { display: flex; gap: 30px; font-family: var(--f-display); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+.nav-filters a { opacity: .7; transition: opacity .2s; }
+.nav-filters a:hover, .nav-filters a.is-active { opacity: 1; }
+@media (max-width: 700px) { .nav-filters { display: none; } }
+
+#hero { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; padding: 120px var(--pad) 60px; }
+.hero-quote { font-family: var(--f-body); font-weight: 300; font-style: italic; font-size: clamp(28px, 5vw, 68px); line-height: 1.18; letter-spacing: -0.01em; max-width: 1200px; }
+.hero-quote em { font-style: italic; font-weight: 700; color: var(--accent); }
+.hero-byline { margin-top: 56px; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 24px; border-top: 1px solid var(--ink-dim); padding-top: 28px; }
+.hero-name { font-family: var(--f-display); font-weight: 900; font-size: clamp(30px, 4.5vw, 60px); letter-spacing: -0.01em; }
+.hero-title { font-family: var(--f-display); font-size: 13px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-muted); margin-top: 8px; }
+.hero-cta { font-family: var(--f-display); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; transition: gap .3s var(--ease); }
+.hero-cta:hover { gap: 18px; }
+
+#about { padding: 100px var(--pad); border-top: 1px solid var(--ink-dim); }
+.about-text { font-family: var(--f-body); font-weight: 300; font-size: clamp(22px, 3vw, 38px); line-height: 1.4; max-width: 980px; }
+.about-text em { font-style: italic; font-weight: 700; color: var(--accent); }
+.journey { margin-top: 56px; font-family: var(--f-body); font-size: 17px; line-height: 1.7; color: var(--ink-muted); max-width: 820px; }
+.stats-row { display: flex; flex-wrap: wrap; gap: 48px 64px; margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--ink-dim); }
+.stat { display: flex; align-items: baseline; gap: 2px; }
+.stat-num { font-family: var(--f-display); font-weight: 900; font-size: clamp(36px, 4.5vw, 56px); letter-spacing: -0.01em; color: var(--ink); }
+.stat-plus { font-family: var(--f-display); font-weight: 700; font-size: 24px; color: var(--accent); }
+.stat-label { font-family: var(--f-display); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-muted); margin-left: 10px; align-self: center; max-width: 90px; line-height: 1.3; }
+
+/* ─── CAPABILITIES ───────────────────────────────────────────────────────── */
+#capabilities { padding: 0 var(--pad) 90px; border-top: 1px solid var(--ink-dim); }
+.cap-row {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 12px 32px; padding: 30px 18px; border-top: 1px solid var(--ink-dim);
+  transition: background .4s var(--ease), color .4s var(--ease), padding-left .4s var(--ease);
+  opacity: 0; transform: translateY(24px); transition: opacity 1s var(--ease), transform 1s var(--ease), background .4s var(--ease), padding-left .4s var(--ease);
+}
+.cap-row.is-visible { opacity: 1; transform: translateY(0); }
+.cap-row-last { border-bottom: 1px solid var(--ink-dim); }
+.cap-row:hover { background: var(--ink); color: var(--bg); padding-left: 34px; }
+.cap-left { display: flex; align-items: baseline; gap: 22px; }
+.cap-num { font-family: var(--f-display); font-size: 13px; opacity: .55; }
+.cap-name { font-family: var(--f-body); font-weight: 400; font-size: clamp(24px, 3.4vw, 42px); letter-spacing: -0.01em; }
+.cap-items { font-family: var(--f-display); font-size: 13px; line-height: 1.6; text-align: right; opacity: .75; max-width: 460px; }
+.cap-tools { display: flex; flex-wrap: wrap; gap: 20px 32px; }
+.cap-tool { display: flex; flex-direction: column; gap: 8px; width: 130px; }
+.cap-tool span { font-family: var(--f-display); font-size: 12px; letter-spacing: 0.03em; }
+.cap-bar { height: 2px; background: rgba(30,36,43,0.15); width: 100%; overflow: hidden; }
+.cap-row:hover .cap-bar { background: rgba(230,225,229,0.25); }
+.cap-bar-fill { height: 100%; width: 0%; background: var(--accent); transition: width 1.1s var(--ease); }
+.cap-row-tools.is-filled .cap-bar-fill { width: 100%; }
+
+.work-section { padding: 90px var(--pad) 40px; border-top: 1px solid var(--ink-dim); scroll-margin-top: 80px; }
+#objects { border-top: none; padding-top: 28px; }
+.work-header { margin-bottom: 44px; max-width: 680px; }
+.work-label { font-family: var(--f-display); font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 14px; }
+.work-count { font-weight: 500; opacity: .55; text-transform: none; letter-spacing: 0; }
+#selected-works-tag { padding: 70px var(--pad) 0; }
+.sw-label { font-family: var(--f-display); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+
+/* ─── ALSO WORKED ON (text-only project list) ───────────────────────────── */
+#also-worked-on { padding: 90px var(--pad); border-top: 1px solid var(--ink-dim); }
+.aw-eyebrow { font-family: var(--f-display); font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 40px; }
+.aw-row { display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 22px 0; border-top: 1px solid var(--ink-dim); }
+.aw-row:first-of-type { border-top: none; }
+.aw-cat { font-family: var(--f-display); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); flex: 0 0 220px; }
+.aw-list { font-family: var(--f-body); font-size: 16px; line-height: 1.7; color: var(--ink-muted); flex: 1 1 480px; }
+.aw-list em { font-style: italic; opacity: .75; }
+.work-intro { font-family: var(--f-body); font-weight: 300; font-style: italic; font-size: clamp(18px, 2.2vw, 25px); line-height: 1.4; }
+
+.work-card { display: block; cursor: pointer; }
+.work-featured { margin-bottom: 56px; }
+.work-media { position: relative; width: 100%; overflow: hidden; transition: transform 1s var(--ease); }
+.work-featured .work-media { aspect-ratio: 16/9; }
+.work-card:not(.work-featured) .work-media { aspect-ratio: unset; height: clamp(340px, 32vw, 560px); }
+.work-card:hover .work-media { transform: scale(0.985); }
+.work-media-fill { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 24px; }
+.work-media-fill span { font-family: var(--f-display); font-size: 11px; color: rgba(255,255,255,0.75); letter-spacing: 0.05em; }
+.work-meta { margin-top: 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.work-title { font-family: var(--f-body); font-weight: 400; font-size: clamp(20px, 2.4vw, 30px); letter-spacing: -0.01em; }
+.work-featured .work-title { font-size: clamp(28px, 4.4vw, 54px); }
+.work-client { font-family: var(--f-display); font-size: 12px; color: var(--ink-muted); text-align: right; }
+
+.work-grid { display: flex; flex-wrap: wrap; gap: 48px 36px; }
+.work-grid .work-card { flex: 1 1 300px; }
+
+#modal-backdrop {
+  position: fixed; inset: 0; background: rgba(30,36,43,0.94);
+  z-index: 900; opacity: 0; pointer-events: none; transition: opacity .35s var(--ease);
+  display: flex; align-items: flex-start; justify-content: center; overflow-y: auto;
+}
+#modal-backdrop.is-open { opacity: 1; pointer-events: auto; }
+.modal {
+  position: relative;
+  background: var(--bg); max-width: 1440px; width: 100%; min-height: 100vh;
+  transform: translateY(16px); opacity: 0; transition: transform .4s var(--ease), opacity .4s var(--ease);
+}
+#modal-backdrop.is-open .modal { transform: translateY(0); opacity: 1; }
+.modal-close {
+  position: absolute; top: 20px; right: 28px;
+  font-family: var(--f-display); font-size: 13px; font-weight: 700; letter-spacing: 0.05em;
+  background: var(--ink); color: var(--bg); border-radius: 30px; padding: 10px 20px; cursor: pointer; z-index: 5;
+}
+.modal-cover { aspect-ratio: 16/9; position: relative; overflow: hidden; cursor: zoom-in; }
+.modal-cover-fill { position: absolute; inset: 0; }
+.modal-body { padding: 48px var(--pad) 90px; max-width: none; }
+.modal-tag { font-family: var(--f-display); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 14px; }
+.modal-title { font-family: var(--f-body); font-weight: 400; font-size: clamp(32px, 5vw, 64px); letter-spacing: -0.01em; margin-bottom: 22px; }
+.modal-role { font-family: var(--f-display); font-size: 14px; color: var(--accent); font-weight: 700; letter-spacing: 0.02em; margin-bottom: 22px; }
+.modal-case { display: flex; flex-wrap: wrap; gap: 40px 56px; max-width: 1000px; }
+.modal-case-block { flex: 1 1 320px; }
+.modal-case-label { display: block; font-family: var(--f-display); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 12px; }
+.modal-case-text { font-family: var(--f-body); font-size: 19px; line-height: 1.65; }
+.modal-more { margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.modal-more-slot { aspect-ratio: 4/3; position: relative; overflow: hidden; cursor: zoom-in; }
+.modal-more-slot span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--f-display); font-size: 12px; color: rgba(255,255,255,0.65); text-align: center; padding: 8px; }
+
+#lightbox {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.96); z-index: 1200;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .3s var(--ease);
+}
+#lightbox.is-open { opacity: 1; pointer-events: auto; }
+.lightbox-img { width: min(92vw, 1400px); aspect-ratio: 16/10; position: relative; }
+.lightbox-close, .lightbox-prev, .lightbox-next {
+  position: absolute; font-family: var(--f-display); color: #fff; cursor: pointer;
+  background: rgba(255,255,255,0.12); border-radius: 50%; width: 46px; height: 46px;
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+  transition: background .2s;
+}
+.lightbox-close:hover, .lightbox-prev:hover, .lightbox-next:hover { background: rgba(255,255,255,0.25); }
+.lightbox-close { top: 24px; right: 24px; }
+.lightbox-prev { left: 24px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 24px; top: 50%; transform: translateY(-50%); }
+
+#contact { background: var(--ink); color: var(--bg); padding: 160px var(--pad) 50px; }
+.contact-eyebrow { font-family: var(--f-display); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(230,225,229,0.5); margin-bottom: 32px; }
+.contact-title { font-family: var(--f-display); font-weight: 900; font-size: clamp(56px, 10vw, 168px); line-height: 0.94; letter-spacing: -0.02em; max-width: 1300px; }
+.contact-sub { font-family: var(--f-body); font-weight: 300; font-style: italic; font-size: clamp(18px, 2vw, 26px); color: rgba(230,225,229,0.7); margin-top: 26px; max-width: 640px; }
+.contact-body { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 48px; margin-top: 100px; }
+.contact-email { font-family: var(--f-body); font-size: clamp(30px, 4.6vw, 64px); border-bottom: 1px solid rgba(230,225,229,0.3); padding-bottom: 10px; transition: border-color .3s; }
+.contact-email:hover { border-color: var(--accent); color: var(--accent); }
+.contact-cols { display: flex; gap: 64px; font-family: var(--f-display); font-size: 15px; flex-wrap: wrap; }
+.contact-col { display: flex; flex-direction: column; gap: 10px; }
+.contact-col-label { color: rgba(230,225,229,0.5); text-transform: uppercase; letter-spacing: 0.06em; font-size: 12px; }
+.contact-col a { color: var(--bg); transition: color .3s; }
+.contact-col a:hover { color: var(--accent); }
+.contact-collab { margin-top: 90px; padding-top: 34px; border-top: 1px solid rgba(230,225,229,0.18); font-family: var(--f-display); font-size: 13px; letter-spacing: 0.02em; color: rgba(230,225,229,0.55); line-height: 2; }
+.contact-collab strong { color: var(--bg); font-weight: 500; }
+.contact-foot { margin-top: 50px; padding-top: 24px; border-top: 1px solid rgba(230,225,229,0.18); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: var(--f-display); font-size: 12px; color: rgba(230,225,229,0.45); }
+
+.ph-a { background: linear-gradient(135deg, #6199ae 0%, #1e242b 100%); }
+.ph-b { background: linear-gradient(135deg, #1e242b 0%, #6199ae 55%, #e1e61e 100%); }
+.ph-c { background: linear-gradient(135deg, #dde1e8 0%, #6199ae 100%); }
+.ph-d { background: linear-gradient(135deg, #e1e61e 0%, #1e242b 100%); }
+.ph-e { background: linear-gradient(135deg, #6199ae 0%, #dde1e8 100%); }
+.media-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Johans Prelle</span>
+  <div class="nav-filters">
+    <a href="#objects">Objects</a>
+    <a href="#furniture">Furniture</a>
+    <a href="#interior">Interior</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <p class="hero-quote">The identity of a space is defined by <em>the objects and surfaces</em> within it.</p>
+  <div class="hero-byline">
+    <div>
+      <div class="hero-name">Johans Prelle</div>
+      <div class="hero-title">Bespoke Interior &amp; Product Designer</div>
+    </div>
+    <a class="hero-cta" href="#objects">See the work ↓</a>
+  </div>
+</section>
+
+<section id="about">
+  <p class="about-text">I'm a Bespoke Interior &amp; Product Designer working across scales, from a single object to a full spatial identity. The two are never separate: a room is only as convincing as the pieces inside it, and an object only means something once it finds its place. This is the thread running through everything here, whether the brief was a stool, a wallpaper pattern, or a restaurant for <em>Massimo Bottura</em>.</p>
+  <p class="journey">I started with sketching and physical prototyping at M. Grundel Studio, exploring where minimalist form meets function. At MDF Italia, that instinct met the discipline of industrialization: materials, engineering, cost, the Salone del Mobile stage. Three years at OTTO Studio, under Paola Navone, took it further still, into bespoke environments for Club21, Blanc Iris, Massimo Bottura's restaurant in Singapore. Each step added a layer the last one didn't have.</p>
+  <div class="stats-row">
+    <div class="stat"><span class="stat-num" data-count="7">0</span><span class="stat-plus">+</span><span class="stat-label">Years in design</span></div>
+    <div class="stat"><span class="stat-num" data-count="37">0</span><span class="stat-label">Projects</span></div>
+    <div class="stat"><span class="stat-num" data-count="5">0</span><span class="stat-label">Countries</span></div>
+    <div class="stat"><span class="stat-num" data-count="14">0</span><span class="stat-label">Brands &amp; studios</span></div>
+  </div>
+</section>
+
+<section id="capabilities">
+  <div class="cap-row" data-reveal>
+    <div class="cap-left">
+      <span class="cap-num">01</span>
+      <span class="cap-name">Design &amp; Development</span>
+    </div>
+    <div class="cap-items">Bespoke Design · Product Development · Spatial Identity · Surface Design</div>
+  </div>
+  <div class="cap-row" data-reveal>
+    <div class="cap-left">
+      <span class="cap-num">02</span>
+      <span class="cap-name">Project Management</span>
+    </div>
+    <div class="cap-items">Budgeting &amp; Cost Control · Production Coordination · International Supplier Management</div>
+  </div>
+  <div class="cap-row cap-row-tools" data-reveal>
+    <div class="cap-left">
+      <span class="cap-num">03</span>
+      <span class="cap-name">Software</span>
+    </div>
+    <div class="cap-tools">
+      <div class="cap-tool"><span>Rhino</span><div class="cap-bar"><div class="cap-bar-fill"></div></div></div>
+      <div class="cap-tool"><span>AutoCAD</span><div class="cap-bar"><div class="cap-bar-fill"></div></div></div>
+      <div class="cap-tool"><span>Keyshot</span><div class="cap-bar"><div class="cap-bar-fill"></div></div></div>
+      <div class="cap-tool"><span>Adobe CS</span><div class="cap-bar"><div class="cap-bar-fill"></div></div></div>
+      <div class="cap-tool"><span>Excel</span><div class="cap-bar"><div class="cap-bar-fill"></div></div></div>
+    </div>
+  </div>
+  <div class="cap-row cap-row-last" data-reveal>
+    <div class="cap-left">
+      <span class="cap-num">04</span>
+      <span class="cap-name">Languages</span>
+    </div>
+    <div class="cap-items">Italian, native · Spanish, native · English, fluent professional</div>
+  </div>
+</section>
+
+<section id="selected-works-tag">
+  <span class="sw-label">Selected Works</span>
+</section>
+
+<section class="work-section" id="objects">
+  <div class="work-header">
+    <div class="work-label">Objects, Surfaces &amp; Materials</div>
+    <p class="work-intro">Everything starts here. A frame, a texture, a pattern repeated until it becomes a language of its own.</p>
+  </div>
+  <a class="work-card work-featured" data-project="crystalline-vision">
+    <div class="work-media ph-a"><img class="media-img" src="images/crystalline-vision/cover.jpg" alt="crystalline vision — cover" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="work-meta"><div class="work-title">Crystalline Vision</div><div class="work-client">Eyewear · Own concept</div></div>
+  </a>
+  <div class="work-grid">
+    <a class="work-card" data-project="colobri-veneer">
+      <div class="work-media ph-b"><img class="media-img" src="images/colobri-veneer/cover.jpg" alt="colobri veneer — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Colobrì Veneer</div><div class="work-client">TABU</div></div>
+    </a>
+    <a class="work-card" data-project="aura-layers">
+      <div class="work-media ph-c"><img class="media-img" src="images/aura-layers/cover.jpg" alt="Rainfall — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Rainfall</div><div class="work-client">Bewall</div></div>
+    </a>
+    <a class="work-card" data-project="cottage-collection">
+      <div class="work-media ph-d"><img class="media-img" src="images/cottage-collection/cover.jpg" alt="cottage collection — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Cottage Collection</div><div class="work-client">Abitex</div></div>
+    </a>
+    <a class="work-card" data-project="tratto-vases">
+      <div class="work-media ph-d"><img class="media-img" src="images/tratto-vases/cover.jpg" alt="tratto vases — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Tratto Vases</div><div class="work-client">ADJ Style</div></div>
+    </a>
+  </div>
+</section>
+
+<section class="work-section" id="furniture">
+  <div class="work-header">
+    <div class="work-label">Product Design &amp; Furniture</div>
+    <p class="work-intro">Between the object and the space sits the piece that has to hold both. This is where craft meets engineering.</p>
+  </div>
+  <a class="work-card work-featured" data-project="joey-stool">
+    <div class="work-media ph-b"><img class="media-img" src="images/joey-stool/cover.jpg" alt="joey stool — cover" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="work-meta"><div class="work-title">Joey Stool</div><div class="work-client">Own concept</div></div>
+  </a>
+  <div class="work-grid">
+    <a class="work-card" data-project="paul-table">
+      <div class="work-media ph-a"><img class="media-img" src="images/paul-table/cover.jpg" alt="paul table — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Paul Table</div><div class="work-client">Own concept</div></div>
+    </a>
+    <a class="work-card" data-project="sea-side-table">
+      <div class="work-media ph-d"><img class="media-img" src="images/sea-side-table/cover.jpg" alt="sea side table — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Sea Side Table</div><div class="work-client">Own concept</div></div>
+    </a>
+    <a class="work-card" data-project="the-gentleman">
+      <div class="work-media ph-c"><img class="media-img" src="images/the-gentleman/cover.jpeg" alt="the gentleman — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">The Gentleman</div><div class="work-client">Valentini</div></div>
+    </a>
+    <a class="work-card" data-project="rizz-armchair">
+      <div class="work-media ph-e"><img class="media-img" src="images/rizz-armchair/cover.jpeg" alt="rizz armchair — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Rizz Armchair</div><div class="work-client">Valentini</div></div>
+    </a>
+    <a class="work-card" data-project="tus-coffee-tables">
+      <div class="work-media ph-b"><img class="media-img" src="images/tus-coffee-tables/cover.jpg" alt="tus coffee tables — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Tus Coffee Tables</div><div class="work-client">Urbi et Orbi</div></div>
+    </a>
+    <a class="work-card" data-project="fossil-table">
+      <div class="work-media ph-c"><img class="media-img" src="images/fossil-table/cover.png" alt="Fossil — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Fossil</div><div class="work-client">MDF Italia</div></div>
+    </a>
+    <a class="work-card" data-project="universal-chair">
+      <div class="work-media ph-b"><img class="media-img" src="images/universal-chair/cover.png" alt="Universal Chair — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Universal Chair</div><div class="work-client">MDF Italia</div></div>
+    </a>
+    <a class="work-card" data-project="free-system">
+      <div class="work-media ph-d"><img class="media-img" src="images/free-system/cover.png" alt="Free System — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Free System</div><div class="work-client">Acerbis</div></div>
+    </a>
+    <a class="work-card" data-project="napoleone">
+      <div class="work-media ph-c"><img class="media-img" src="images/napoleone/cover.png" alt="Napoleone — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Napoleone</div><div class="work-client">Acerbis</div></div>
+    </a>
+    <a class="work-card" data-project="chimu-cutlery">
+      <div class="work-media ph-b"><img class="media-img" src="images/chimu-cutlery/cover.jpg" alt="Chimu Cutlery — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Chimu Cutlery</div><div class="work-client">Own concept</div></div>
+    </a>
+  </div>
+</section>
+
+<section class="work-section" id="interior">
+  <div class="work-header">
+    <div class="work-label">Interior &amp; Spatial Identity</div>
+    <p class="work-intro">The scale where everything comes together. A retail concept, a restaurant, an exhibition, each one earning its place.</p>
+  </div>
+  <a class="work-card work-featured" data-project="torno-subito">
+    <div class="work-media ph-d"><img class="media-img" src="images/torno-subito/cover.jpg" alt="torno subito — cover" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="work-meta"><div class="work-title">Torno Subito — Massimo Bottura</div><div class="work-client">OTTO Studio · Paola Navone</div></div>
+  </a>
+  <div class="work-grid">
+    <a class="work-card" data-project="pavillion-fuorimano">
+      <div class="work-media ph-a"><img class="media-img" src="images/pavillion-fuorimano/cover.jpg" alt="pavillion fuorimano — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Pavillion Fuorimano</div><div class="work-client">OTTO Studio</div></div>
+    </a>
+    <a class="work-card" data-project="club21-como-orchard">
+      <div class="work-media ph-c"><img class="media-img" src="images/club21-como-orchard/cover.jpg" alt="club21 como orchard — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Club21 — COMO Orchard</div><div class="work-client">OTTO Studio</div></div>
+    </a>
+    <a class="work-card" data-project="como-alpina-dolomites">
+      <div class="work-media ph-e"><img class="media-img" src="images/como-alpina-dolomites/cover.jpg" alt="como alpina dolomites — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Como Alpina Dolomites</div><div class="work-client">OTTO Studio</div></div>
+    </a>
+    <a class="work-card" data-project="urbi-et-orbi-sdm24">
+      <div class="work-media ph-b"><img class="media-img" src="images/urbi-et-orbi-sdm24/cover.jpg" alt="urbi et orbi sdm24 — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Urbi et Orbi — Design Variation SDM24</div><div class="work-client">Mosca Partners</div></div>
+    </a>
+    <a class="work-card" data-project="blanc-iris-kobe">
+      <div class="work-media ph-c"><img class="media-img" src="images/blanc-iris-kobe/cover.jpeg" alt="blanc iris kobe — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Jewel Store Kobe — Blanc Iris</div><div class="work-client">OTTO Studio</div></div>
+    </a>
+    <a class="work-card" data-project="karpeta-showroom">
+      <div class="work-media ph-a"><img class="media-img" src="images/karpeta-showroom/cover.jpg" alt="karpeta showroom — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Karpeta Showroom SDM24</div><div class="work-client">Karpeta</div></div>
+    </a>
+  </div>
+</section>
+
+<section id="also-worked-on">
+  <div class="aw-eyebrow">Also completed — 14 more projects</div>
+  <div class="aw-row">
+    <span class="aw-cat">Objects, Surfaces &amp; Materials</span>
+    <span class="aw-list">Be Your Home Collection <em>(Novacolor)</em> · Chic Collection <em>(Abitex)</em> · Net Collection <em>(Karpeta)</em></span>
+  </div>
+  <div class="aw-row">
+    <span class="aw-cat">Product Design &amp; Furniture</span>
+    <span class="aw-list">Criss Cross, Flap, Mellow <em>(Valentini)</em> · Syros, Symis <em>(Unopiù)</em> · Cosy Island &amp; Curve, Cosy Outdoor, Rock Table Maxi <em>(MDF Italia)</em> · Med <em>(Acerbis)</em></span>
+  </div>
+  <div class="aw-row">
+    <span class="aw-cat">Interior &amp; Spatial Identity</span>
+    <span class="aw-list">Como Cuisine · Como Orchard · Como Shambhala Singapore · Como Metropolitan Bangkok · Cayo Greece</span>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-eyebrow">Open to new opportunities</div>
+  <div class="contact-title">Let's build<br>something new.</div>
+  <p class="contact-sub">Available for bespoke design roles across product, interior and spatial identity.</p>
+  <div class="contact-body">
+    <a class="contact-email" href="mailto:prellejohans@outlook.it">prellejohans@outlook.it</a>
+    <div class="contact-cols">
+      <div class="contact-col">
+        <span class="contact-col-label">Based in</span>
+        <span>Milano, Italia</span>
+      </div>
+      <div class="contact-col">
+        <span class="contact-col-label">Phone</span>
+        <a href="tel:+393271910059">+39 327 1910059</a>
+      </div>
+      <div class="contact-col">
+        <span class="contact-col-label">Profile</span>
+        <a href="https://www.linkedin.com/in/prellejohans" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+  <p class="contact-collab">With OTTO Studio, under founder Paola Navone — <strong>Massimo Bottura</strong> · <strong>Club21</strong> · <strong>Blanc Iris</strong><br>With OTTO Studio partner Gian Paolo Venier — <strong>Valentini</strong> · <strong>Urbi et Orbi</strong> · <strong>ADJ Style</strong> · <strong>Abitex</strong> · <strong>Karpeta</strong> · <strong>Unopiù</strong><br>Also — <strong>TABU</strong> · <strong>Bewall</strong> · <strong>MDF Italia</strong> · <strong>Acerbis</strong> · <strong>Novacolor</strong></p>
+  <div class="contact-foot">
+    <span>© Johans Prelle</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</section>
+
+<div id="modal-backdrop">
+  <div class="modal">
+    <div class="modal-close" id="modal-close">Close ✕</div>
+    <div class="modal-cover" id="modal-cover" data-idx="0"><div class="modal-cover-fill ph-a" id="modal-cover-fill"></div></div>
+    <div class="modal-body">
+      <div class="modal-tag" id="modal-tag"></div>
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-role" id="modal-role"></div>
+      <div class="modal-case">
+        <div class="modal-case-block">
+          <span class="modal-case-label">01 — The brief</span>
+          <p class="modal-case-text" id="modal-challenge"></p>
+        </div>
+        <div class="modal-case-block">
+          <span class="modal-case-label">02 — The response</span>
+          <p class="modal-case-text" id="modal-response"></p>
+        </div>
+      </div>
+      <div class="modal-more" id="modal-more"></div>
+    </div>
+  </div>
+</div>
+
+<div id="lightbox">
+  <div class="lightbox-close" id="lightbox-close">✕</div>
+  <div class="lightbox-prev" id="lightbox-prev">‹</div>
+  <div class="lightbox-img"><div class="modal-cover-fill" id="lightbox-fill" style="position:absolute;inset:0;"></div></div>
+  <div class="lightbox-next" id="lightbox-next">›</div>
+</div>
+
+<script>
+var PROJECTS = {
+  "crystalline-vision": { tag: "Objects, Surfaces & Materials", title: "Crystalline Vision", role: "Managed the entire development cycle from geometric concept to technical prototyping.", challenge: "Create a high-end eyewear frame exploring the dialogue between transparency, light and structural strength.", response: "A metallic core encased in polymer, engineered in variable thickness to manipulate light reflections through the cerulean blue finish.", cover: "ph-a", gallery: ["ph-b","ph-c","ph-d"] },
+  "colobri-veneer": { tag: "Objects, Surfaces & Materials", title: "Colobrì Veneer", role: "Developed within a project context organized by TABU, the veneer manufacturer.", challenge: "Translate the iridescent texture of hummingbird plumage into a everyday tabletop object.", response: "A vase and spoon built from the CALEIDOLEGNO veneer collection, oblique cuts and layered gradients recreating the depth of a feather in wood.", cover: "ph-b", gallery: ["ph-a","ph-d","ph-e"] },
+  "aura-layers": { tag: "Objects, Surfaces & Materials", title: "Rainfall", role: "A personal concept, developed for Bewall Italian Company.", challenge: "Turn a static wall into something with the lightness and movement of an ethereal veil.", response: "A series of chromatic veils using vertical layering, a translucent gradient that breaks the flatness of the wall.", cover: "ph-c", gallery: ["ph-a","ph-b"] },
+  "cottage-collection": { tag: "Objects, Surfaces & Materials", title: "Cottage Collection", role: "Led pattern design and collection coordination. Developed for OTTO Studio partner Gian Paolo Venier, commissioned by Abitex.", challenge: "Build a cohesive textile toolbox for alpine, mountain-retreat interiors.", response: "Two custom tartans at different scales, paired with coordinated blackout and sheer curtains as one material kit.", cover: "ph-d", gallery: ["ph-c","ph-e","ph-a"] },
+  "joey-stool": { tag: "Product Design & Furniture", title: "Joey Stool", role: "Concept development and industrial feasibility study.", challenge: "Design a nomadic seating solution that's industrially efficient but still friendly to sit in.", response: "A lightweight, foldable, fully recyclable stool with an integrated handle and footrest, built for indoor service and outdoor events alike.", cover: "ph-b", gallery: ["ph-a","ph-d","ph-c"] },
+  "paul-table": { tag: "Product Design & Furniture", title: "Paul Table", role: "Concept development and industrial feasibility study.", challenge: "Create a coffee table family that feels light without sacrificing stability.", response: "A distinctive metal frame with interchangeable tops, offering different heights and diameters for dynamic compositions.", cover: "ph-a", gallery: ["ph-b","ph-e"] },
+  "sea-side-table": { tag: "Product Design & Furniture", title: "Sea Side Table", role: "Concept development and industrial feasibility study.", challenge: "Build a fully sustainable piece that also works as an environmental-awareness tool.", response: "A looping form built from upcycled waste material, a literal reference to the recycling symbol it's meant to promote.", cover: "ph-d", gallery: ["ph-c","ph-a"] },
+  "the-gentleman": { ext: "jpeg", tag: "Product Design & Furniture", title: "The Gentleman", role: "Managed design process and prototyping. Developed for OTTO Studio partner Gian Paolo Venier, commissioned by Valentini.", challenge: "Design a compact nomadic armchair that moves easily between indoor and outdoor settings.", response: "A lightweight, weather-resistant, space-saving silhouette for Valentini, built to fit anywhere from a terrace to a small room corner.", cover: "ph-c", gallery: ["ph-b","ph-d"] },
+  "rizz-armchair": { ext: "jpeg", tag: "Product Design & Furniture", title: "Rizz Armchair", role: "Managed from concept to CMF selection and production price. Developed for OTTO Studio partner Gian Paolo Venier, commissioned by Valentini.", challenge: "Redefine a classic armchair silhouette in a bolder, more modern language.", response: "A sculptural, embracing backrest with a dual-upholstery system, letting front and back speak in different fabrics or colors.", cover: "ph-e", gallery: ["ph-a","ph-c"] },
+  "tus-coffee-tables": { tag: "Product Design & Furniture", title: "Tus Coffee Tables", role: "Managed sustainable material research and product design. Developed for OTTO Studio partner Gian Paolo Venier, commissioned by Urbi et Orbi.", challenge: "Celebrate Greek heritage through a sustainable coffee table collection.", response: "Recycled concrete shaped into ridged, wave-like forms echoing ancient proportions and the Aegean coastline.", cover: "ph-b", gallery: ["ph-d","ph-e"] },
+  "tratto-vases": { tag: "Objects, Surfaces & Materials", title: "Tratto Vases", role: "Developed for OTTO Studio partner Gian Paolo Venier, commissioned by ADJ Style.", challenge: "Expand the brand's range from essential accessories into sculptural luxury decor.", response: "Eco-leather vases with bold silhouettes drawn from ancient pottery, each hiding a polycarbonate insert so they can actually hold water.", cover: "ph-d", gallery: ["ph-a","ph-c"] },
+  "fossil-table": { ext: "png", tag: "Product Design & Furniture", title: "Fossil", role: "Industrialization and material engineering as part of the MDF Italia R&D team. Design by Xavier Lust.", challenge: "Translate a sculptural concrete coffee table concept into a lightweight, producible object.", response: "Engineered in UHPFRC, ultra-high-performance fibre concrete, balancing sculptural mass with a weight that's actually liftable.", cover: "ph-c", gallery: ["ph-d","ph-a"] },
+  "universal-chair": { ext: "png", tag: "Product Design & Furniture", title: "Universal Chair", role: "Industrialization and R&D as part of the MDF Italia team, presented at Salone del Mobile 2022. Design by Jean-Marie Massaud.", challenge: "Industrialize a three-dimensional pressed-wood backrest without losing the handcrafted, luthier-like curve of the original concept.", response: "A curved-wood pressing and coupling process, engineered so a single seat disc can accommodate different bases and backrests.", cover: "ph-b", gallery: ["ph-e","ph-d"] },
+  "free-system": { ext: "png", tag: "Product Design & Furniture", title: "Free System", role: "Industrialization for the 2023 re-edition, as part of the Acerbis R&D team. Original 1973 design by Claudio Salocchi, art direction by Meda-Quincoces.", challenge: "Bring a 1973 modular, tatami-inspired seating system back into production for a contemporary market.", response: "A re-engineered coupling and upholstery construction, keeping the original modularity while meeting current production standards.", cover: "ph-d", gallery: ["ph-e","ph-a"] },
+  "napoleone": { ext: "png", tag: "Product Design & Furniture", title: "Napoleone", role: "Industrialization for the 2023 re-edition, as part of the Acerbis R&D team. Original 1973 design by Claudio Salocchi, art direction by Meda-Quincoces.", challenge: "Reintroduce a 1973 lacquered coffee table into current production without losing its geometric, vintage-motorsport palette.", response: "Structural and finishing engineering for the glossy polyester lacquer system, developed to meet today's production and quality standards.", cover: "ph-c", gallery: ["ph-b","ph-e"] },
+  "chimu-cutlery": { tag: "Product Design & Furniture", title: "Chimu Cutlery", role: "Own concept, research and design of the full set.", challenge: "Reinterpret a classic cutlery typology through forms borrowed from a non-European design tradition, the pre-Columbian Chimú culture, at a cost that sits below the major design brands.", response: "A four-piece set, knife, fork, spoon and coffee spoon, sharing one rounded thumb-rest detail for grip across the range, with the fork's uneven tines and the coffee spoon's flared profile built for their own specific use, at home on both a domestic table and in an ethnic restaurant setting.", cover: "ph-b", gallery: ["ph-d","ph-a","ph-c"] },
+  "torno-subito": { tag: "Interior & Spatial Identity", title: "Torno Subito — Massimo Bottura", role: "Developed for OTTO Studio under the artistic direction of founder Paola Navone.", challenge: "Translate Massimo Bottura's nostalgia for the 1960s Italian Riviera into a premium dining space.", response: "Custom furniture and a saturated seaside palette built around a Riviera-Chic narrative, nostalgic and contemporary at once.", cover: "ph-d", gallery: ["ph-a","ph-b","ph-e"] },
+  "pavillion-fuorimano": { tag: "Interior & Spatial Identity", title: "Pavillion Fuorimano", role: "Interior design concept, material research, development of new product, on-site styling. Developed for OTTO Studio under the artistic direction of founder Paola Navone.", challenge: "Design an urban hub that shifts from high-productivity workspace by day to social venue by night.", response: "A home-away-from-home space using furnishings and greenery, not walls, to define zones within an industrial-chic frame.", cover: "ph-a", gallery: ["ph-c","ph-d"] },
+  "club21-como-orchard": { tag: "Interior & Spatial Identity", title: "Club21 — COMO Orchard", role: "Developed for OTTO Studio under the artistic direction of founder Paola Navone.", challenge: "Build a flexible retail environment for Club21 that still feels permanent and considered.", response: "Custom-engineered modular fixtures and premium finishes, a Gallery-Chic feel that adapts to seasonal rotation.", cover: "ph-c", gallery: ["ph-b","ph-e"] },
+  "como-alpina-dolomites": { tag: "Interior & Spatial Identity", title: "Como Alpina Dolomites", role: "Managed budget-optimized restyling, new product development and on-site execution. Developed for OTTO Studio under the artistic direction of founder Paola Navone.", challenge: "Refresh an interior on a tighter budget without losing the sense of quality.", response: "An upcycling approach: existing architecture and furniture reimagined through bespoke fabric covers and craftsmanship.", cover: "ph-e", gallery: ["ph-a","ph-d"] },
+  "urbi-et-orbi-sdm24": { tag: "Interior & Spatial Identity", title: "Urbi et Orbi — Design Variation SDM24", role: "Managed installation design, technical setup, creative direction and exhibition design. Developed for OTTO Studio partner Gian Paolo Venier, commissioned by Urbi et Orbi, event created by Mosca Partners.", challenge: "Showcase concrete design pieces inside a historic, protected space without touching the architecture.", response: "A non-invasive soft-industrial system of metal tubes, LED lighting and painted wooden pedestals.", cover: "ph-b", gallery: ["ph-c","ph-a"] },
+  "blanc-iris-kobe": { ext: "jpeg", tag: "Interior & Spatial Identity", title: "Jewel Store Kobe — Blanc Iris", role: "Developed for OTTO Studio under the artistic direction of founder Paola Navone.", challenge: "Balance a minimalist jewelry aesthetic with an eclectic, high-impact interior.", response: "Oversized polka-dot patterns, mirrored mosaic walls and moon-like paper lamps, keeping the jewelry as the focal point.", cover: "ph-c", gallery: ["ph-d","ph-e"] },
+  "karpeta-showroom": { tag: "Interior & Spatial Identity", title: "Karpeta Showroom SDM24", role: "Managed creative direction and exhibition design over the self-designed products. Developed for OTTO Studio partner Gian Paolo Venier, commissioned by Karpeta during the Design Week.", challenge: "Make a rug collection stand out through high-impact visual storytelling.", response: "An Urban Picnic theme in saturated blue, shifting focus onto the rugs' own texture and pattern.", cover: "ph-a", gallery: ["ph-b","ph-c"] }
+};
+
+(function () {
+  var backdrop = document.getElementById('modal-backdrop');
+  var cards = document.querySelectorAll('[data-project]');
+  var coverFill = document.getElementById('modal-cover-fill');
+  var tagEl = document.getElementById('modal-tag');
+  var titleEl = document.getElementById('modal-title');
+  var roleEl = document.getElementById('modal-role');
+  var challengeEl = document.getElementById('modal-challenge');
+  var responseEl = document.getElementById('modal-response');
+  var moreEl = document.getElementById('modal-more');
+  var lastScroll = 0;
+  var currentId = null;
+  var currentCount = 0;
+  var currentIdx = 0;
+
+  /* Image path convention: images/{project-id}/cover.jpg, images/{project-id}/gallery-1.jpg, gallery-2.jpg, ...
+     Index 0 always means cover.jpg. Index N (N>=1) means gallery-N.jpg.
+     onerror hides the broken <img> so the ph-x gradient behind it still shows until the real photo is added. */
+  function imgPath(id, i) {
+    var ext = (PROJECTS[id] && PROJECTS[id].ext) || 'jpg';
+    return 'images/' + id + '/' + (i === 0 ? 'cover.' + ext : 'gallery-' + i + '.' + ext);
+  }
+  function imgTag(id, i, alt) {
+    return '<img class="media-img" src="' + imgPath(id, i) + '" alt="' + alt + '" loading="lazy" onerror="this.style.display=\'none\'">';
+  }
+
+  function buildMore(p, id) {
+    moreEl.innerHTML = '';
+    var total = 1 + p.gallery.length;
+    for (var i = 0; i < total; i++) {
+      var slot = document.createElement('div');
+      slot.className = 'modal-more-slot ' + (i === 0 ? p.cover : p.gallery[i - 1]);
+      slot.innerHTML = imgTag(id, i, p.title + ' — image ' + (i + 1));
+      (function (idx) { slot.addEventListener('click', function () { openLightbox(id, total, idx); }); })(i);
+      moreEl.appendChild(slot);
+    }
+  }
+
+  function open(id) {
+    var p = PROJECTS[id];
+    if (!p) return;
+    coverFill.className = 'modal-cover-fill ' + p.cover;
+    coverFill.innerHTML = imgTag(id, 0, p.title + ' — cover');
+    tagEl.textContent = p.tag;
+    titleEl.textContent = p.title;
+    roleEl.textContent = p.role;
+    challengeEl.textContent = p.challenge;
+    responseEl.textContent = p.response;
+    buildMore(p, id);
+    document.getElementById('modal-cover').onclick = function () {
+      openLightbox(id, 1 + p.gallery.length, 0);
+    };
+    lastScroll = window.scrollY;
+    backdrop.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    backdrop.classList.remove('is-open');
+    document.body.style.overflow = '';
+    window.scrollTo(0, lastScroll);
+  }
+
+  cards.forEach(function (c) {
+    c.addEventListener('click', function (e) {
+      e.preventDefault();
+      open(c.getAttribute('data-project'));
+    });
+  });
+  document.getElementById('modal-close').addEventListener('click', close);
+  backdrop.addEventListener('click', function (e) { if (e.target === backdrop) close(); });
+
+  var lightbox = document.getElementById('lightbox');
+  var lbFill = document.getElementById('lightbox-fill');
+  function phFor(idx) {
+    var p = PROJECTS[currentId];
+    return idx === 0 ? p.cover : p.gallery[idx - 1];
+  }
+  function showLb() {
+    lbFill.className = 'modal-cover-fill ' + phFor(currentIdx);
+    lbFill.innerHTML = imgTag(currentId, currentIdx, PROJECTS[currentId].title + ' — image ' + (currentIdx + 1));
+  }
+  function openLightbox(id, count, idx) {
+    currentId = id; currentCount = count; currentIdx = idx;
+    showLb();
+    lightbox.classList.add('is-open');
+  }
+  function closeLightbox() { lightbox.classList.remove('is-open'); }
+  function nextLb() { currentIdx = (currentIdx + 1) % currentCount; showLb(); }
+  function prevLb() { currentIdx = (currentIdx - 1 + currentCount) % currentCount; showLb(); }
+
+  document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+  document.getElementById('lightbox-next').addEventListener('click', nextLb);
+  document.getElementById('lightbox-prev').addEventListener('click', prevLb);
+  lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (lightbox.classList.contains('is-open')) {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') nextLb();
+      if (e.key === 'ArrowLeft') prevLb();
+    } else if (e.key === 'Escape') {
+      close();
+    }
+  });
+
+  /* capabilities: rows fade in, software bars fill, both once on scroll into view */
+  var capRows = document.querySelectorAll('.cap-row');
+  if ('IntersectionObserver' in window && capRows.length) {
+    var capIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-visible');
+          if (en.target.classList.contains('cap-row-tools')) en.target.classList.add('is-filled');
+          capIo.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    capRows.forEach(function (el) { capIo.observe(el); });
+  } else {
+    capRows.forEach(function (el) { el.classList.add('is-visible', 'is-filled'); });
+  }
+
+  /* animated stat counters, run once when the row scrolls into view */
+  var statNums = document.querySelectorAll('.stat-num');
+  function countUp(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    var start = null;
+    var duration = 1400;
+    function step(ts) {
+      if (!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target);
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window && statNums.length) {
+    var statIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { countUp(en.target); statIo.unobserve(en.target); }
+      });
+    }, { threshold: 0.6 });
+    statNums.forEach(function (el) { statIo.observe(el); });
+  }
+
+  var navLinks = document.querySelectorAll('.nav-filters a');
+  var sections = ['objects', 'furniture', 'interior'].map(function (id) { return document.getElementById(id); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          navLinks.forEach(function (l) { l.classList.remove('is-active'); });
+          var match = document.querySelector('.nav-filters a[href="#' + en.target.id + '"]');
+          if (match) match.classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(function (s) { if (s) io.observe(s); });
+  }
+})();
+</script>
+
+</body>
+</html>
