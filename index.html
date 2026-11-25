@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="description" content="Johans Prelle, Milan-based retail, store and product designer. Club21 COMO Orchard, Blanc Iris Kobe, MDF Italia R&D, OTTO Studio (Paola Navone).">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Johans Prelle — Bespoke Interior & Product Designer</title>
+<title>Johans Prelle — Retail & Store Design · Product Development</title>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=excon@400,500,700,900&f[]=sentient@300,400,700,701&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +60,7 @@ nav {
 
 #about { padding: 100px var(--pad); border-top: 1px solid var(--ink-dim); }
 .about-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 48px; }
-.about-photo { width: 220px; aspect-ratio: 4 / 5; object-fit: cover; flex-shrink: 0; }
+.about-photo { width: 220px; height: auto; flex-shrink: 0; }
 @media (max-width: 800px) {
   .about-top { flex-direction: column-reverse; gap: 24px; }
   .about-photo { width: 160px; }
@@ -117,8 +118,7 @@ nav {
 .work-card { display: block; cursor: pointer; }
 .work-featured { margin-bottom: 56px; }
 .work-media { position: relative; width: 100%; overflow: hidden; transition: transform 1s var(--ease); }
-.work-featured .work-media { aspect-ratio: 16/9; }
-.work-card:not(.work-featured) .work-media { aspect-ratio: unset; height: clamp(340px, 32vw, 560px); }
+/* le proporzioni le detta l'immagine: niente aspect-ratio forzato */
 .work-card:hover .work-media { transform: scale(0.985); }
 .work-media-fill { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 24px; }
 .work-media-fill span { font-family: var(--f-display); font-size: 11px; color: rgba(255,255,255,0.75); letter-spacing: 0.05em; }
@@ -127,8 +127,8 @@ nav {
 .work-featured .work-title { font-size: clamp(28px, 4.4vw, 54px); }
 .work-client { font-family: var(--f-display); font-size: 12px; color: var(--ink-muted); text-align: right; }
 
-.work-grid { display: flex; flex-wrap: wrap; gap: 48px 36px; }
-.work-grid .work-card { flex: 1 1 300px; }
+.work-grid { columns: 3; column-gap: 36px; }
+.work-grid .work-card { break-inside: avoid; -webkit-column-break-inside: avoid; page-break-inside: avoid; display: block; width: 100%; margin: 0 0 48px; }
 
 #modal-backdrop {
   position: fixed; inset: 0; background: rgba(30,36,43,0.94);
@@ -147,8 +147,10 @@ nav {
   font-family: var(--f-display); font-size: 13px; font-weight: 700; letter-spacing: 0.05em;
   background: var(--ink); color: var(--bg); border-radius: 30px; padding: 10px 20px; cursor: pointer; z-index: 5;
 }
-.modal-cover { aspect-ratio: 16/9; position: relative; overflow: hidden; cursor: zoom-in; }
-.modal-cover-fill { position: absolute; inset: 0; }
+.modal-cover { position: relative; overflow: hidden; cursor: zoom-in; }
+.modal-cover-fill { position: relative; display: flex; justify-content: center; }
+/* la cover del modal tiene le sue proporzioni ma non supera l'altezza dello schermo */
+.modal-cover .media-img { width: auto; max-width: 100%; max-height: 76vh; }
 .modal-body { padding: 48px var(--pad) 90px; max-width: none; }
 .modal-tag { font-family: var(--f-display); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 14px; }
 .modal-title { font-family: var(--f-body); font-weight: 400; font-size: clamp(32px, 5vw, 64px); letter-spacing: -0.01em; margin-bottom: 22px; }
@@ -157,8 +159,8 @@ nav {
 .modal-case-block { flex: 1 1 320px; }
 .modal-case-label { display: block; font-family: var(--f-display); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 12px; }
 .modal-case-text { font-family: var(--f-body); font-size: 19px; line-height: 1.65; }
-.modal-more { margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-.modal-more-slot { aspect-ratio: 4/3; position: relative; overflow: hidden; cursor: zoom-in; }
+.modal-more { margin-top: 44px; columns: 2; column-gap: 18px; }
+.modal-more-slot { break-inside: avoid; -webkit-column-break-inside: avoid; margin-bottom: 18px; position: relative; overflow: hidden; cursor: zoom-in; }
 .modal-more-slot span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--f-display); font-size: 12px; color: rgba(255,255,255,0.65); text-align: center; padding: 8px; }
 
 #lightbox {
@@ -167,7 +169,9 @@ nav {
   opacity: 0; pointer-events: none; transition: opacity .3s var(--ease);
 }
 #lightbox.is-open { opacity: 1; pointer-events: auto; }
-.lightbox-img { width: min(92vw, 1400px); aspect-ratio: 16/10; position: relative; }
+.lightbox-img { display: flex; align-items: center; justify-content: center; max-width: 92vw; max-height: 86vh; }
+.lightbox-img .modal-cover-fill { display: flex; max-width: 92vw; max-height: 86vh; }
+.lightbox-img .media-img { width: auto; height: auto; max-width: 92vw; max-height: 86vh; object-fit: contain; }
 .lightbox-close, .lightbox-prev, .lightbox-next {
   position: absolute; font-family: var(--f-display); color: #fff; cursor: pointer;
   background: rgba(255,255,255,0.12); border-radius: 50%; width: 46px; height: 46px;
@@ -200,8 +204,36 @@ nav {
 .ph-c { background: linear-gradient(135deg, #dde1e8 0%, #6199ae 100%); }
 .ph-d { background: linear-gradient(135deg, #e1e61e 0%, #1e242b 100%); }
 .ph-e { background: linear-gradient(135deg, #6199ae 0%, #dde1e8 100%); }
-.media-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* regola base: l'immagine occupa la larghezza del contenitore e si porta dietro la sua altezza reale */
+.media-img { display: block; width: 100%; height: auto; }
 
+/* ---- colonne responsive della griglia lavori ---- */
+@media (max-width: 1100px) { .work-grid { columns: 2; } }
+@media (max-width: 700px)  { .work-grid { columns: 1; } .modal-more { columns: 1; } }
+
+/* =========================================================================
+   FOCUS OVERRIDES
+   Blocco generato da tools/focus.html. Di default nessuna immagine viene
+   toccata: qui finiscono solo le eccezioni, progetto per progetto.
+     aspect-ratio  -> forza il formato del riquadro (quindi ritaglia)
+     object-position -> quale parte dell'immagine resta al centro
+     transform: scale -> zoom sul soggetto
+     column-span: all -> il progetto prende tutta la larghezza della griglia
+   Incolla qui sotto quello che ti da il tool, fra i due marcatori.
+   ========================================================================= */
+/* === FOCUS-OVERRIDES:START === */
+.work-card[data-project="tratto-vases"] .work-media { aspect-ratio: 3 / 2; }
+.work-card[data-project="tratto-vases"] .media-img { height: 100%; object-fit: cover; object-position: 53% 73%; }
+
+.work-card[data-project="universal-chair"] .work-media { aspect-ratio: 4 / 3; }
+.work-card[data-project="universal-chair"] .media-img { height: 100%; object-fit: cover; object-position: 52% 96%; }
+
+.work-card[data-project="chimu-cutlery"] .work-media { aspect-ratio: 4 / 3; }
+.work-card[data-project="chimu-cutlery"] .media-img { height: 100%; object-fit: cover; object-position: 54% 90%; }
+
+.work-card[data-project="blanc-iris-kobe"] .work-media { aspect-ratio: 1 / 1; }
+.work-card[data-project="blanc-iris-kobe"] .media-img { height: 100%; object-fit: cover; object-position: 49% 53%; transform: scale(1.10); transform-origin: 49% 53%; }
+/* === FOCUS-OVERRIDES:END === */
 </style>
 </head>
 <body>
@@ -209,9 +241,10 @@ nav {
 <nav>
   <span class="nav-logo">Johans Prelle</span>
   <div class="nav-filters">
+    <a href="#interior">Retail &amp; Interior</a>
     <a href="#objects">Objects</a>
     <a href="#furniture">Furniture</a>
-    <a href="#interior">Interior</a>
+    <a href="Johans_Prelle_CV.pdf" target="_blank">CV</a>
   </div>
 </nav>
 
@@ -220,18 +253,18 @@ nav {
   <div class="hero-byline">
     <div>
       <div class="hero-name">Johans Prelle</div>
-      <div class="hero-title">Bespoke Interior &amp; Product Designer</div>
+      <div class="hero-title">Retail &amp; Store Design · Product Design &amp; Development · Milan</div>
     </div>
-    <a class="hero-cta" href="#objects">See the work ↓</a>
+    <a class="hero-cta" href="#interior">See the work ↓</a>
   </div>
 </section>
 
 <section id="about">
   <div class="about-top">
-    <p class="about-text">I'm a Bespoke Interior &amp; Product Designer working across scales, from a single object to a full spatial identity. The two are never separate: a room is only as convincing as the pieces inside it, and an object only means something once it finds its place. This is the thread running through everything here, whether the brief was a stool, a wallpaper pattern, or a restaurant for <em>Massimo Bottura</em>.</p>
-    <img class="about-photo" src="images/profile/portrait.jpg" alt="Johans Prelle" loading="lazy">
+    <p class="about-text">I design the spaces and objects through which a brand is experienced, from a single object to a full boutique. The two are never separate: a room is only as convincing as the pieces inside it, and an object only means something once it finds its place. This is the thread running through everything here, whether the brief was a fashion boutique in Singapore, a jewellery store in Kobe, or a chair for <em>Salone del Mobile</em>.</p>
+    <img class="about-photo" src="images/profile/portrait.jpg" width="4672" height="5840" alt="Johans Prelle" loading="lazy">
   </div>
-  <p class="journey">I started with sketching and physical prototyping at Moritz Gründel Studio (2019–2021), exploring where minimalist form meets function. At MDF Italia (2021–2023), that instinct met the discipline of industrialization: materials, engineering, cost. Three years at OTTO Studio (2023–2026), working alongside Paola Navone and Gian Paolo Venier, took it further still — bespoke environments and objects for Club21, Blanc Iris, Massimo Bottura's restaurant in Singapore. That chapter closed this year, and I'm now looking for where to bring it next.</p>
+  <p class="journey">I started with sketching and physical prototyping at Moritz Gründel Studio (2019–2021), exploring where minimalist form meets function. At MDF Italia (2021–2023), in the R&amp;D team, that instinct met the discipline of industrialization: materials, engineering, prototypes, cost. Three years at OTTO Studio (2023–2026), alongside Paola Navone and Gian Paolo Venier, brought it into luxury retail and hospitality: the Club21 boutique at COMO Orchard, the Blanc Iris jewellery store in Kobe, Massimo Bottura's Torno Subito. I'm now looking to bring this into the store design or product team of a luxury house.</p>
   <div class="stats-row">
     <div class="stat"><span class="stat-num" data-count="7">0</span><span class="stat-plus">+</span><span class="stat-label">Years in design</span></div>
     <div class="stat"><span class="stat-num" data-count="37">0</span><span class="stat-label">Projects</span></div>
@@ -246,27 +279,21 @@ nav {
       <span class="cap-num">01</span>
       <span class="cap-name">Design &amp; Development</span>
     </div>
-    <div class="cap-items">Bespoke Design · Product Development · Spatial Identity · Surface Design</div>
+    <div class="cap-items">Store &amp; Boutique Design · Fixtures &amp; Display · Windows &amp; Pop-ups · Product Development · CMF &amp; Materials</div>
   </div>
   <div class="cap-row" data-reveal>
     <div class="cap-left">
       <span class="cap-num">02</span>
       <span class="cap-name">Project Management</span>
     </div>
-    <div class="cap-items">Budgeting &amp; Cost Control · Production Coordination · International Supplier Management</div>
+    <div class="cap-items">Technical Documentation · Prototyping with Vendors · Budget &amp; Cost Control · International Supplier Management</div>
   </div>
   <div class="cap-row cap-row-tools" data-reveal>
     <div class="cap-left">
       <span class="cap-num">03</span>
       <span class="cap-name">Software</span>
     </div>
-    <div class="cap-tools">
-      <div class="cap-tool"><span>Rhino</span><div class="cap-bar"><div class="cap-bar-fill"></div></div></div>
-      <div class="cap-tool"><span>AutoCAD</span><div class="cap-bar"><div class="cap-bar-fill"></div></div></div>
-      <div class="cap-tool"><span>Keyshot</span><div class="cap-bar"><div class="cap-bar-fill"></div></div></div>
-      <div class="cap-tool"><span>Adobe CS</span><div class="cap-bar"><div class="cap-bar-fill"></div></div></div>
-      <div class="cap-tool"><span>Excel</span><div class="cap-bar"><div class="cap-bar-fill"></div></div></div>
-    </div>
+    <div class="cap-items">Rhino · AutoCAD · KeyShot · Photoshop · Illustrator · InDesign · Excel</div>
   </div>
   <div class="cap-row cap-row-last" data-reveal>
     <div class="cap-left">
@@ -281,30 +308,67 @@ nav {
   <span class="sw-label">Selected Works</span>
 </section>
 
+<section class="work-section" id="interior">
+  <div class="work-header">
+    <div class="work-label">Retail, Interior &amp; Spatial Identity</div>
+    <p class="work-intro">Boutiques, fixtures, installations and hospitality: the scale where a brand becomes a place.</p>
+  </div>
+  <a class="work-card work-featured" data-project="club21-como-orchard">
+      <div class="work-media ph-c"><img class="media-img" src="images/club21-como-orchard/cover.jpg" width="3600" height="2400" alt="club21 como orchard — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Club21 — COMO Orchard</div><div class="work-client">Luxury fashion retail · Singapore · OTTO Studio</div></div>
+    </a>
+  <div class="work-grid">
+    <a class="work-card" data-project="pavillion-fuorimano">
+      <div class="work-media ph-a"><img class="media-img" src="images/pavillion-fuorimano/cover.jpg" width="6720" height="4480" alt="pavillion fuorimano — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Pavillion Fuorimano</div><div class="work-client">OTTO Studio</div></div>
+    </a>
+    <a class="work-card" data-project="torno-subito">
+    <div class="work-media ph-d"><img class="media-img" src="images/torno-subito/cover.jpg" width="1360" height="907" alt="torno subito — cover" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="work-meta"><div class="work-title">Torno Subito — Massimo Bottura</div><div class="work-client">OTTO Studio · Paola Navone</div></div>
+  </a>
+    <a class="work-card" data-project="como-alpina-dolomites">
+      <div class="work-media ph-e"><img class="media-img" src="images/como-alpina-dolomites/cover.jpg" width="9542" height="6364" alt="como alpina dolomites — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Como Alpina Dolomites</div><div class="work-client">OTTO Studio</div></div>
+    </a>
+    <a class="work-card" data-project="urbi-et-orbi-sdm24">
+      <div class="work-media ph-b"><img class="media-img" src="images/urbi-et-orbi-sdm24/cover.jpg" width="6720" height="4480" alt="urbi et orbi sdm24 — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Urbi et Orbi — Design Variation SDM24</div><div class="work-client">Mosca Partners</div></div>
+    </a>
+    <a class="work-card" data-project="blanc-iris-kobe">
+      <div class="work-media ph-c"><img class="media-img" src="images/blanc-iris-kobe/cover.jpg" width="1160" height="1547" alt="blanc iris kobe — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Jewel Store Kobe — Blanc Iris</div><div class="work-client">Jewellery retail · OTTO Studio</div></div>
+    </a>
+    <a class="work-card" data-project="karpeta-showroom">
+      <div class="work-media ph-a"><img class="media-img" src="images/karpeta-showroom/cover.jpg" width="1066" height="1600" alt="karpeta showroom — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-meta"><div class="work-title">Karpeta Showroom SDM24</div><div class="work-client">Karpeta</div></div>
+    </a>
+  </div>
+</section>
+
 <section class="work-section" id="objects">
   <div class="work-header">
     <div class="work-label">Objects, Surfaces &amp; Materials</div>
     <p class="work-intro">Everything starts here. A frame, a texture, a pattern repeated until it becomes a language of its own.</p>
   </div>
   <a class="work-card work-featured" data-project="crystalline-vision">
-    <div class="work-media ph-a"><img class="media-img" src="images/crystalline-vision/cover.jpg" alt="crystalline vision — cover" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="work-media ph-a"><img class="media-img" src="images/crystalline-vision/cover.jpg" width="1346" height="757" alt="crystalline vision — cover" loading="lazy" onerror="this.style.display='none'"></div>
     <div class="work-meta"><div class="work-title">Crystalline Vision</div><div class="work-client">Eyewear · Own concept</div></div>
   </a>
   <div class="work-grid">
     <a class="work-card" data-project="colobri-veneer">
-      <div class="work-media ph-b"><img class="media-img" src="images/colobri-veneer/cover.jpg" alt="colobri veneer — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-media ph-b"><img class="media-img" src="images/colobri-veneer/cover.jpg" width="2538" height="4512" alt="colobri veneer — cover" loading="lazy" onerror="this.style.display='none'"></div>
       <div class="work-meta"><div class="work-title">Colobrì Veneer</div><div class="work-client">TABU</div></div>
     </a>
     <a class="work-card" data-project="aura-layers">
-      <div class="work-media ph-c"><img class="media-img" src="images/aura-layers/cover.jpg" alt="Rainfall — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-media ph-c"><img class="media-img" src="images/aura-layers/cover.jpg" width="1059" height="1500" alt="Rainfall — cover" loading="lazy" onerror="this.style.display='none'"></div>
       <div class="work-meta"><div class="work-title">Rainfall</div><div class="work-client">Bewall</div></div>
     </a>
     <a class="work-card" data-project="cottage-collection">
-      <div class="work-media ph-d"><img class="media-img" src="images/cottage-collection/cover.jpg" alt="cottage collection — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-media ph-d"><img class="media-img" src="images/cottage-collection/cover.jpg" width="1280" height="1280" alt="cottage collection — cover" loading="lazy" onerror="this.style.display='none'"></div>
       <div class="work-meta"><div class="work-title">Cottage Collection</div><div class="work-client">Abitex</div></div>
     </a>
     <a class="work-card" data-project="tratto-vases">
-      <div class="work-media ph-d"><img class="media-img" src="images/tratto-vases/cover.jpg" alt="tratto vases — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-media ph-d"><img class="media-img" src="images/tratto-vases/cover.jpg" width="5250" height="7000" alt="tratto vases — cover" loading="lazy" onerror="this.style.display='none'"></div>
       <div class="work-meta"><div class="work-title">Tratto Vases</div><div class="work-client">ADJ Style</div></div>
     </a>
   </div>
@@ -316,89 +380,54 @@ nav {
     <p class="work-intro">Between the object and the space sits the piece that has to hold both. This is where craft meets engineering.</p>
   </div>
   <a class="work-card work-featured" data-project="joey-stool">
-    <div class="work-media ph-b"><img class="media-img" src="images/joey-stool/cover.jpg" alt="joey stool — cover" loading="lazy" onerror="this.style.display='none'"></div>
+    <div class="work-media ph-b"><img class="media-img" src="images/joey-stool/cover.jpg" width="2560" height="1598" alt="joey stool — cover" loading="lazy" onerror="this.style.display='none'"></div>
     <div class="work-meta"><div class="work-title">Joey Stool</div><div class="work-client">Own concept</div></div>
   </a>
   <div class="work-grid">
     <a class="work-card" data-project="paul-table">
-      <div class="work-media ph-a"><img class="media-img" src="images/paul-table/cover.jpg" alt="paul table — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-media ph-a"><img class="media-img" src="images/paul-table/cover.jpg" width="1920" height="1080" alt="paul table — cover" loading="lazy" onerror="this.style.display='none'"></div>
       <div class="work-meta"><div class="work-title">Paul Table</div><div class="work-client">Own concept</div></div>
     </a>
     <a class="work-card" data-project="sea-side-table">
-      <div class="work-media ph-d"><img class="media-img" src="images/sea-side-table/cover.jpg" alt="sea side table — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-media ph-d"><img class="media-img" src="images/sea-side-table/cover.jpg" width="1920" height="1080" alt="sea side table — cover" loading="lazy" onerror="this.style.display='none'"></div>
       <div class="work-meta"><div class="work-title">Sea Side Table</div><div class="work-client">Own concept</div></div>
     </a>
     <a class="work-card" data-project="the-gentleman">
-      <div class="work-media ph-c"><img class="media-img" src="images/the-gentleman/cover.jpeg" alt="the gentleman — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-media ph-c"><img class="media-img" src="images/the-gentleman/cover.jpg" width="2562" height="1754" alt="the gentleman — cover" loading="lazy" onerror="this.style.display='none'"></div>
       <div class="work-meta"><div class="work-title">The Gentleman</div><div class="work-client">Valentini</div></div>
     </a>
     <a class="work-card" data-project="rizz-armchair">
-      <div class="work-media ph-e"><img class="media-img" src="images/rizz-armchair/cover.jpeg" alt="rizz armchair — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-media ph-e"><img class="media-img" src="images/rizz-armchair/cover.jpg" width="2376" height="1743" alt="rizz armchair — cover" loading="lazy" onerror="this.style.display='none'"></div>
       <div class="work-meta"><div class="work-title">Rizz Armchair</div><div class="work-client">Valentini</div></div>
     </a>
     <a class="work-card" data-project="tus-coffee-tables">
-      <div class="work-media ph-b"><img class="media-img" src="images/tus-coffee-tables/cover.jpg" alt="tus coffee tables — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-media ph-b"><img class="media-img" src="images/tus-coffee-tables/cover.jpg" width="8084" height="5217" alt="tus coffee tables — cover" loading="lazy" onerror="this.style.display='none'"></div>
       <div class="work-meta"><div class="work-title">Tus Coffee Tables</div><div class="work-client">Urbi et Orbi</div></div>
     </a>
     <a class="work-card" data-project="fossil-table">
-      <div class="work-media ph-c"><img class="media-img" src="images/fossil-table/cover.png" alt="Fossil — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-media ph-c"><img class="media-img" src="images/fossil-table/cover.jpg" width="1202" height="745" alt="Fossil — cover" loading="lazy" onerror="this.style.display='none'"></div>
       <div class="work-meta"><div class="work-title">Fossil</div><div class="work-client">MDF Italia</div></div>
     </a>
     <a class="work-card" data-project="universal-chair">
-      <div class="work-media ph-b"><img class="media-img" src="images/universal-chair/cover.png" alt="Universal Chair — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-media ph-b"><img class="media-img" src="images/universal-chair/cover.jpg" width="612" height="781" alt="Universal Chair — cover" loading="lazy" onerror="this.style.display='none'"></div>
       <div class="work-meta"><div class="work-title">Universal Chair</div><div class="work-client">MDF Italia</div></div>
     </a>
     <a class="work-card" data-project="free-system">
-      <div class="work-media ph-d"><img class="media-img" src="images/free-system/cover.png" alt="Free System — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-media ph-d"><img class="media-img" src="images/free-system/cover.jpg" width="1348" height="951" alt="Free System — cover" loading="lazy" onerror="this.style.display='none'"></div>
       <div class="work-meta"><div class="work-title">Free System</div><div class="work-client">Acerbis</div></div>
     </a>
     <a class="work-card" data-project="napoleone">
-      <div class="work-media ph-c"><img class="media-img" src="images/napoleone/cover.png" alt="Napoleone — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-media ph-c"><img class="media-img" src="images/napoleone/cover.jpg" width="925" height="656" alt="Napoleone — cover" loading="lazy" onerror="this.style.display='none'"></div>
       <div class="work-meta"><div class="work-title">Napoleone</div><div class="work-client">Acerbis</div></div>
     </a>
     <a class="work-card" data-project="chimu-cutlery">
-      <div class="work-media ph-b"><img class="media-img" src="images/chimu-cutlery/cover.jpg" alt="Chimu Cutlery — cover" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="work-media ph-b"><img class="media-img" src="images/chimu-cutlery/cover.jpg" width="2000" height="2829" alt="Chimu Cutlery — cover" loading="lazy" onerror="this.style.display='none'"></div>
       <div class="work-meta"><div class="work-title">Chimu Cutlery</div><div class="work-client">Own concept</div></div>
     </a>
   </div>
 </section>
 
-<section class="work-section" id="interior">
-  <div class="work-header">
-    <div class="work-label">Interior &amp; Spatial Identity</div>
-    <p class="work-intro">The scale where everything comes together. A retail concept, a restaurant, an exhibition, each one earning its place.</p>
-  </div>
-  <a class="work-card work-featured" data-project="torno-subito">
-    <div class="work-media ph-d"><img class="media-img" src="images/torno-subito/cover.jpg" alt="torno subito — cover" loading="lazy" onerror="this.style.display='none'"></div>
-    <div class="work-meta"><div class="work-title">Torno Subito — Massimo Bottura</div><div class="work-client">OTTO Studio · Paola Navone</div></div>
-  </a>
-  <div class="work-grid">
-    <a class="work-card" data-project="pavillion-fuorimano">
-      <div class="work-media ph-a"><img class="media-img" src="images/pavillion-fuorimano/cover.jpg" alt="pavillion fuorimano — cover" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="work-meta"><div class="work-title">Pavillion Fuorimano</div><div class="work-client">OTTO Studio</div></div>
-    </a>
-    <a class="work-card" data-project="club21-como-orchard">
-      <div class="work-media ph-c"><img class="media-img" src="images/club21-como-orchard/cover.jpg" alt="club21 como orchard — cover" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="work-meta"><div class="work-title">Club21 — COMO Orchard</div><div class="work-client">OTTO Studio</div></div>
-    </a>
-    <a class="work-card" data-project="como-alpina-dolomites">
-      <div class="work-media ph-e"><img class="media-img" src="images/como-alpina-dolomites/cover.jpg" alt="como alpina dolomites — cover" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="work-meta"><div class="work-title">Como Alpina Dolomites</div><div class="work-client">OTTO Studio</div></div>
-    </a>
-    <a class="work-card" data-project="urbi-et-orbi-sdm24">
-      <div class="work-media ph-b"><img class="media-img" src="images/urbi-et-orbi-sdm24/cover.jpg" alt="urbi et orbi sdm24 — cover" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="work-meta"><div class="work-title">Urbi et Orbi — Design Variation SDM24</div><div class="work-client">Mosca Partners</div></div>
-    </a>
-    <a class="work-card" data-project="blanc-iris-kobe">
-      <div class="work-media ph-c"><img class="media-img" src="images/blanc-iris-kobe/cover.jpeg" alt="blanc iris kobe — cover" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="work-meta"><div class="work-title">Jewel Store Kobe — Blanc Iris</div><div class="work-client">OTTO Studio</div></div>
-    </a>
-    <a class="work-card" data-project="karpeta-showroom">
-      <div class="work-media ph-a"><img class="media-img" src="images/karpeta-showroom/cover.jpg" alt="karpeta showroom — cover" loading="lazy" onerror="this.style.display='none'"></div>
-      <div class="work-meta"><div class="work-title">Karpeta Showroom SDM24</div><div class="work-client">Karpeta</div></div>
-    </a>
-  </div>
-</section>
+
 
 <section id="also-worked-on">
   <div class="aw-eyebrow">Also completed — 14 more projects</div>
@@ -419,7 +448,7 @@ nav {
 <section id="contact">
   <div class="contact-eyebrow">Open to new opportunities</div>
   <div class="contact-title">Let's build<br>something new.</div>
-  <p class="contact-sub">Available for bespoke design roles across product, interior and spatial identity.</p>
+  <p class="contact-sub">Open to full-time roles in retail &amp; store design and product development with luxury houses.</p>
   <div class="contact-body">
     <a class="contact-email" href="mailto:prellejohans@outlook.it">prellejohans@outlook.it</a>
     <div class="contact-cols">
@@ -433,7 +462,7 @@ nav {
       </div>
       <div class="contact-col">
         <span class="contact-col-label">Profile</span>
-        <a href="https://www.linkedin.com/in/prellejohans" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/prellejohans" target="_blank" rel="noopener">LinkedIn</a> · <a href="Johans_Prelle_CV.pdf" target="_blank">CV (PDF)</a>
       </div>
     </div>
   </div>
@@ -470,7 +499,7 @@ nav {
 <div id="lightbox">
   <div class="lightbox-close" id="lightbox-close">✕</div>
   <div class="lightbox-prev" id="lightbox-prev">‹</div>
-  <div class="lightbox-img"><div class="modal-cover-fill" id="lightbox-fill" style="position:absolute;inset:0;"></div></div>
+  <div class="lightbox-img"><div class="modal-cover-fill" id="lightbox-fill"></div></div>
   <div class="lightbox-next" id="lightbox-next">›</div>
 </div>
 
@@ -493,13 +522,15 @@ var PROJECTS = {
   "napoleone": { ext: "png", tag: "Product Design & Furniture", title: "Napoleone", role: "Industrialization for the 2023 re-edition, as part of the Acerbis R&D team. Original 1973 design by Claudio Salocchi, art direction by Meda-Quincoces.", challenge: "Reintroduce a 1973 lacquered coffee table into current production without losing its geometric, vintage-motorsport palette.", response: "Structural and finishing engineering for the glossy polyester lacquer system, developed to meet today's production and quality standards.", cover: "ph-c", gallery: ["ph-b","ph-e"] },
   "chimu-cutlery": { tag: "Product Design & Furniture", title: "Chimu Cutlery", role: "Own concept, research and design of the full set.", challenge: "Reinterpret a classic cutlery typology through forms borrowed from a non-European design tradition, the pre-Columbian Chimú culture, at a cost that sits below the major design brands.", response: "A four-piece set, knife, fork, spoon and coffee spoon, sharing one rounded thumb-rest detail for grip across the range, with the fork's uneven tines and the coffee spoon's flared profile built for their own specific use, at home on both a domestic table and in an ethnic restaurant setting.", cover: "ph-b", gallery: ["ph-d","ph-a","ph-c"] },
   "torno-subito": { tag: "Interior & Spatial Identity", title: "Torno Subito — Massimo Bottura", role: "Developed for OTTO Studio under the artistic direction of founder Paola Navone.", challenge: "Translate Massimo Bottura's nostalgia for the 1960s Italian Riviera into a premium dining space.", response: "Custom furniture and a saturated seaside palette built around a Riviera-Chic narrative, nostalgic and contemporary at once.", cover: "ph-d", gallery: ["ph-a","ph-b","ph-e"] },
-  "pavillion-fuorimano": { tag: "Interior & Spatial Identity", title: "Pavillion Fuorimano", role: "Interior design concept, material research, development of new product, on-site styling. Developed for OTTO Studio under the artistic direction of founder Paola Navone.", challenge: "Design an urban hub that shifts from high-productivity workspace by day to social venue by night.", response: "A home-away-from-home space using furnishings and greenery, not walls, to define zones within an industrial-chic frame.", cover: "ph-a", gallery: ["ph-c","ph-d"] },
+  "pavillion-fuorimano": { tag: "Interior & Spatial Identity", title: "Pavillion Fuorimano", role: "Interior design concept, material research, development of new product, on-site styling. Developed for OTTO Studio under the artistic direction of founder Paola Navone.", challenge: "Design an urban hub that shifts from high-productivity workspace by day to social venue by night.", response: "A home-away-from-home space using furnishings and greenery, not walls, to define zones within an industrial-chic frame.", cover: "ph-a", gallery: ["ph-c","ph-d","ph-e"] },
   "club21-como-orchard": { tag: "Retail & Boutique Design", title: "Club21 — COMO Orchard", role: "Developed for OTTO Studio under the artistic direction of founder Paola Navone.", challenge: "Build a flexible retail environment for Club21 that still feels permanent and considered.", response: "Custom-engineered modular fixtures and premium finishes, a Gallery-Chic feel that adapts to seasonal rotation.", cover: "ph-c", gallery: ["ph-b","ph-e"] },
   "como-alpina-dolomites": { tag: "Interior & Spatial Identity", title: "Como Alpina Dolomites", role: "Managed budget-optimized restyling, new product development and on-site execution. Developed for OTTO Studio under the artistic direction of founder Paola Navone.", challenge: "Refresh an interior on a tighter budget without losing the sense of quality.", response: "An upcycling approach: existing architecture and furniture reimagined through bespoke fabric covers and craftsmanship.", cover: "ph-e", gallery: ["ph-a","ph-d"] },
   "urbi-et-orbi-sdm24": { tag: "Interior & Spatial Identity", title: "Urbi et Orbi — Design Variation SDM24", role: "Managed installation design, technical setup, creative direction and exhibition design. Developed for OTTO Studio partner Gian Paolo Venier, commissioned by Urbi et Orbi, event created by Mosca Partners.", challenge: "Showcase concrete design pieces inside a historic, protected space without touching the architecture.", response: "A non-invasive soft-industrial system of metal tubes, LED lighting and painted wooden pedestals.", cover: "ph-b", gallery: ["ph-c","ph-a"] },
   "blanc-iris-kobe": { ext: "jpeg", tag: "Retail & Boutique Design", title: "Jewel Store Kobe — Blanc Iris", role: "Developed for OTTO Studio under the artistic direction of founder Paola Navone.", challenge: "Balance a minimalist jewelry aesthetic with an eclectic, high-impact interior.", response: "Oversized polka-dot patterns, mirrored mosaic walls and moon-like paper lamps, keeping the jewelry as the focal point.", cover: "ph-c", gallery: ["ph-d","ph-e"] },
   "karpeta-showroom": { tag: "Interior & Spatial Identity", title: "Karpeta Showroom SDM24", role: "Managed creative direction and exhibition design over the self-designed products. Developed for OTTO Studio partner Gian Paolo Venier, commissioned by Karpeta during the Design Week.", challenge: "Make a rug collection stand out through high-impact visual storytelling.", response: "An Urban Picnic theme in saturated blue, shifting focus onto the rugs' own texture and pattern.", cover: "ph-a", gallery: ["ph-b","ph-c"] }
 };
+
+var IMG_DIMS = {"images/crystalline-vision/cover.jpg":[1346,757],"images/crystalline-vision/gallery-1.jpg":[1366,769],"images/crystalline-vision/gallery-2.jpg":[1384,779],"images/crystalline-vision/gallery-3.jpg":[1258,708],"images/colobri-veneer/cover.jpg":[2538,4512],"images/colobri-veneer/gallery-1.jpg":[1792,2363],"images/colobri-veneer/gallery-2.jpg":[4962,7016],"images/colobri-veneer/gallery-3.jpg":[4962,7016],"images/aura-layers/cover.jpg":[1059,1500],"images/aura-layers/gallery-1.jpg":[18071,17717],"images/aura-layers/gallery-2.jpg":[18071,17717],"images/cottage-collection/cover.jpg":[1280,1280],"images/cottage-collection/gallery-1.jpg":[1200,1600],"images/cottage-collection/gallery-2.jpg":[1200,1600],"images/cottage-collection/gallery-3.jpg":[1200,1600],"images/joey-stool/cover.jpg":[2560,1598],"images/joey-stool/gallery-1.jpg":[2560,1598],"images/joey-stool/gallery-2.jpg":[2560,1598],"images/joey-stool/gallery-3.jpg":[2560,1598],"images/paul-table/cover.jpg":[1920,1080],"images/paul-table/gallery-1.jpg":[2560,1598],"images/paul-table/gallery-2.jpg":[1700,1134],"images/sea-side-table/cover.jpg":[1920,1080],"images/sea-side-table/gallery-1.jpg":[1080,1350],"images/sea-side-table/gallery-2.jpg":[1284,1603],"images/the-gentleman/cover.jpg":[2562,1754],"images/the-gentleman/gallery-1.jpg":[1408,1743],"images/the-gentleman/gallery-2.jpg":[1408,1743],"images/rizz-armchair/cover.jpg":[2376,1743],"images/rizz-armchair/gallery-1.jpg":[709,950],"images/rizz-armchair/gallery-2.jpg":[2816,1743],"images/tus-coffee-tables/cover.jpg":[8084,5217],"images/tus-coffee-tables/gallery-1.jpg":[8016,5268],"images/tus-coffee-tables/gallery-2.jpg":[5504,8256],"images/tratto-vases/cover.jpg":[5250,7000],"images/tratto-vases/gallery-1.jpg":[2965,3840],"images/tratto-vases/gallery-2.jpg":[2963,3840],"images/fossil-table/cover.jpg":[1202,745],"images/fossil-table/gallery-1.jpg":[612,781],"images/fossil-table/gallery-2.jpg":[609,774],"images/universal-chair/cover.jpg":[612,781],"images/universal-chair/gallery-1.jpg":[612,781],"images/universal-chair/gallery-2.jpg":[614,781],"images/free-system/cover.jpg":[1348,951],"images/free-system/gallery-1.jpg":[686,906],"images/free-system/gallery-2.jpg":[517,719],"images/napoleone/cover.jpg":[925,656],"images/napoleone/gallery-1.jpg":[513,718],"images/napoleone/gallery-2.jpg":[686,957],"images/chimu-cutlery/cover.jpg":[2000,2829],"images/chimu-cutlery/gallery-1.jpg":[2000,2829],"images/chimu-cutlery/gallery-2.jpg":[2000,2829],"images/chimu-cutlery/gallery-3.jpg":[2000,2829],"images/torno-subito/cover.jpg":[1360,907],"images/torno-subito/gallery-1.jpg":[1920,1080],"images/torno-subito/gallery-2.jpg":[765,1020],"images/torno-subito/gallery-3.jpg":[1360,1020],"images/pavillion-fuorimano/cover.jpg":[6720,4480],"images/club21-como-orchard/cover.jpg":[3600,2400],"images/club21-como-orchard/gallery-1.jpg":[3600,2400],"images/club21-como-orchard/gallery-2.jpg":[3600,2400],"images/como-alpina-dolomites/cover.jpg":[9542,6364],"images/como-alpina-dolomites/gallery-1.jpg":[9542,6364],"images/como-alpina-dolomites/gallery-2.jpg":[9542,6364],"images/urbi-et-orbi-sdm24/cover.jpg":[6720,4480],"images/urbi-et-orbi-sdm24/gallery-1.jpg":[1280,1920],"images/urbi-et-orbi-sdm24/gallery-2.jpg":[1280,1920],"images/blanc-iris-kobe/cover.jpg":[1160,1547],"images/blanc-iris-kobe/gallery-1.jpg":[1200,1600],"images/blanc-iris-kobe/gallery-2.jpg":[1190,1600],"images/karpeta-showroom/cover.jpg":[1066,1600],"images/karpeta-showroom/gallery-1.jpg":[1600,1066],"images/karpeta-showroom/gallery-2.jpg":[1600,1066],"images/pavillion-fuorimano/gallery-1.jpg":[7952,5304],"images/pavillion-fuorimano/gallery-2.jpg":[7952,5304],"images/pavillion-fuorimano/gallery-3.jpg":[5304,7952]};
 
 (function () {
   var backdrop = document.getElementById('modal-backdrop');
@@ -516,43 +547,110 @@ var PROJECTS = {
   var currentCount = 0;
   var currentIdx = 0;
 
-  /* Image path convention: images/{project-id}/cover.jpg, images/{project-id}/gallery-1.jpg, gallery-2.jpg, ...
-     Index 0 always means cover.jpg. Index N (N>=1) means gallery-N.jpg.
-     onerror hides the broken <img> so the ph-x gradient behind it still shows until the real photo is added. */
-  function imgPath(id, i) {
-    var ext = (PROJECTS[id] && PROJECTS[id].ext) || 'jpg';
-    return 'images/' + id + '/' + (i === 0 ? 'cover.' + ext : 'gallery-' + i + '.' + ext);
-  }
-  function imgTag(id, i, alt) {
-    return '<img class="media-img" src="' + imgPath(id, i) + '" alt="' + alt + '" loading="lazy" onerror="this.style.display=\'none\'">';
+  /* Convenzione dei percorsi: images/{project-id}/cover.EXT, gallery-1.EXT, gallery-2.EXT, ...
+     Le gallery non sono piu' scritte a mano: al primo click sul progetto il sito cerca
+     gallery-1, gallery-2, ... e si ferma al primo buco. Basta mettere il file nella
+     cartella con il nome giusto, niente da toccare nel codice.
+     Estensioni riconosciute: quella dichiarata nel progetto, poi jpg, jpeg, png, webp. */
+  var EXTS = ['jpg', 'jpeg', 'png', 'webp'];
+  var MAX_GALLERY = 24;
+  var GALLERY = {};
+
+  function extsFor(id) {
+    var first = (PROJECTS[id] && PROJECTS[id].ext) || 'jpg';
+    return [first].concat(EXTS.filter(function (e) { return e !== first; }));
   }
 
-  function buildMore(p, id) {
-    moreEl.innerHTML = '';
-    var total = 1 + p.gallery.length;
-    for (var i = 0; i < total; i++) {
-      var slot = document.createElement('div');
-      slot.className = 'modal-more-slot ' + (i === 0 ? p.cover : p.gallery[i - 1]);
-      slot.innerHTML = imgTag(id, i, p.title + ' — image ' + (i + 1));
-      (function (idx) { slot.addEventListener('click', function () { openLightbox(id, total, idx); }); })(i);
-      moreEl.appendChild(slot);
+  /* Su http/https basta una HEAD: non scarica il file. Da file:// il fetch e' bloccato
+     dal browser, quindi si ripiega sul caricamento vero dell'immagine. */
+  var canHead = (typeof fetch === 'function' && location.protocol !== 'file:');
+  function exists(url, cb) {
+    if (canHead) {
+      fetch(url, { method: 'HEAD' })
+        .then(function (r) { cb(r.ok); })
+        .catch(function () { cb(false); });
+    } else {
+      var im = new Image();
+      im.onload = function () { IMG_DIMS[url] = [im.naturalWidth, im.naturalHeight]; cb(true); };
+      im.onerror = function () { cb(false); };
+      im.src = url;
     }
+  }
+
+  function findOne(base, cb) {
+    var list = base.exts, i = 0;
+    (function next() {
+      if (i >= list.length) return cb(null);
+      var url = base.path + '.' + list[i++];
+      exists(url, function (ok) { ok ? cb(url) : next(); });
+    })();
+  }
+
+  function discover(id, cb) {
+    if (GALLERY[id]) return cb(GALLERY[id]);
+    var exts = extsFor(id);
+    var found = [];
+    findOne({ path: 'images/' + id + '/cover', exts: exts }, function (cover) {
+      if (cover) found.push(cover);
+      var n = 1;
+      (function step() {
+        if (n > MAX_GALLERY) return done();
+        findOne({ path: 'images/' + id + '/gallery-' + n, exts: exts }, function (url) {
+          if (!url) return done();
+          found.push(url);
+          n++;
+          step();
+        });
+      })();
+      function done() { GALLERY[id] = found; cb(found); }
+    });
+  }
+
+  /* i gradienti ph-x restano come sfondo mentre la foto carica; oltre quelli
+     dichiarati nel progetto si cicla sulla palette di default */
+  var PH = ['ph-a', 'ph-b', 'ph-c', 'ph-d', 'ph-e'];
+  function phFor(id, i) {
+    var p = PROJECTS[id] || {};
+    if (i === 0) return p.cover || PH[0];
+    var g = p.gallery || [];
+    return g[i - 1] || PH[i % PH.length];
+  }
+
+  function imgTag(src, alt) {
+    var d = IMG_DIMS[src];
+    var wh = d ? ' width="' + d[0] + '" height="' + d[1] + '"' : '';
+    return '<img class="media-img" src="' + src + '"' + wh + ' alt="' + alt + '" loading="lazy" onerror="this.style.display=\'none\'">';
+  }
+
+  function buildMore(id, list) {
+    moreEl.innerHTML = '';
+    var title = (PROJECTS[id] || {}).title || id;
+    list.forEach(function (src, i) {
+      var slot = document.createElement('div');
+      slot.className = 'modal-more-slot ' + phFor(id, i);
+      slot.innerHTML = imgTag(src, title + ' — image ' + (i + 1));
+      slot.addEventListener('click', function () { openLightbox(id, i); });
+      moreEl.appendChild(slot);
+    });
   }
 
   function open(id) {
     var p = PROJECTS[id];
     if (!p) return;
-    coverFill.className = 'modal-cover-fill ' + p.cover;
-    coverFill.innerHTML = imgTag(id, 0, p.title + ' — cover');
+    coverFill.className = 'modal-cover-fill ' + phFor(id, 0);
+    coverFill.innerHTML = '';
+    moreEl.innerHTML = '';
     tagEl.textContent = p.tag;
     titleEl.textContent = p.title;
     roleEl.textContent = p.role;
     challengeEl.textContent = p.challenge;
     responseEl.textContent = p.response;
-    buildMore(p, id);
-    document.getElementById('modal-cover').onclick = function () {
-      openLightbox(id, 1 + p.gallery.length, 0);
-    };
+    discover(id, function (list) {
+      if (!list.length) return;
+      coverFill.innerHTML = imgTag(list[0], p.title + ' — cover');
+      buildMore(id, list);
+    });
+    document.getElementById('modal-cover').onclick = function () { openLightbox(id, 0); };
     lastScroll = window.scrollY;
     backdrop.classList.add('is-open');
     document.body.style.overflow = 'hidden';
@@ -574,18 +672,22 @@ var PROJECTS = {
 
   var lightbox = document.getElementById('lightbox');
   var lbFill = document.getElementById('lightbox-fill');
-  function phFor(idx) {
-    var p = PROJECTS[currentId];
-    return idx === 0 ? p.cover : p.gallery[idx - 1];
-  }
   function showLb() {
-    lbFill.className = 'modal-cover-fill ' + phFor(currentIdx);
-    lbFill.innerHTML = imgTag(currentId, currentIdx, PROJECTS[currentId].title + ' — image ' + (currentIdx + 1));
+    var list = GALLERY[currentId] || [];
+    if (!list.length) return;
+    var title = (PROJECTS[currentId] || {}).title || currentId;
+    lbFill.className = 'modal-cover-fill ' + phFor(currentId, currentIdx);
+    lbFill.innerHTML = imgTag(list[currentIdx], title + ' — image ' + (currentIdx + 1));
   }
-  function openLightbox(id, count, idx) {
-    currentId = id; currentCount = count; currentIdx = idx;
-    showLb();
-    lightbox.classList.add('is-open');
+  function openLightbox(id, idx) {
+    discover(id, function (list) {
+      if (!list.length) return;
+      currentId = id;
+      currentCount = list.length;
+      currentIdx = Math.min(idx, list.length - 1);
+      showLb();
+      lightbox.classList.add('is-open');
+    });
   }
   function closeLightbox() { lightbox.classList.remove('is-open'); }
   function nextLb() { currentIdx = (currentIdx + 1) % currentCount; showLb(); }
